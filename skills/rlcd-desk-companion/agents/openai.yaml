@@ -1,0 +1,4 @@
+interface:
+  display_name: "RLCD 桌面小伙伴安装"
+  short_description: "引导 Codex 帮你从 0 到 1 安装和联调 ESP32-S3-RLCD-4.2 桌面屏。"
+  default_prompt: "帮我按照这个项目的教程安装 RLCD 桌面小伙伴，从环境检查、飞书授权、Wi-Fi 配置、烧录到验证一步步执行。"

@@ -1,0 +1,22 @@
+# Local secrets and generated firmware config
+work/rlcd_companion/firmware/rlcd_client/config.h
+work/rlcd_companion/server/config.yaml
+
+# Runtime logs and generated frames
+*.log
+*.err.log
+work/rlcd_companion/server/frame.bin
+work/rlcd_companion/server/preview.png
+work/rlcd_companion/rlcd_tunnel.log
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+work/rlcd_companion/server/.venv/
+
+# Local tool cache. Prefer documenting install steps for public users.
+work/tools/bin/arduino-cli
+
+# Draft outputs from earlier local exploration
+outputs/
