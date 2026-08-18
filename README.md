@@ -51,8 +51,8 @@
 先克隆项目并进入目录：
 
 ```bash
-git clone <你的 GitHub 仓库地址>
-cd <仓库目录>
+git clone https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard.git
+cd waveshare-esp32-s3-rlcd-4.2-ai-dashboard
 ```
 
 运行环境检查：

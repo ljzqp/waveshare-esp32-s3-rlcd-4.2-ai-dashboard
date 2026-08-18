@@ -26,8 +26,8 @@
 ## 第 1 步：下载源码
 
 ```bash
-git clone <你的 GitHub 仓库地址>
-cd <仓库目录>
+git clone https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard.git
+cd waveshare-esp32-s3-rlcd-4.2-ai-dashboard
 ```
 
 如果你不会用命令行，可以先让 Codex 帮你执行这些命令。

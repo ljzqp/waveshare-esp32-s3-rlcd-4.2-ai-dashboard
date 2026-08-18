@@ -15,7 +15,7 @@
 4. 2.4G Wi-Fi，或者手机热点
 
 我把从 0 到 1 的步骤、购买清单、常见问题都放在 GitHub 了：
-<填你的 GitHub 仓库链接>
+https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard
 
 不懂代码也可以照着做。会用 Codex 的话，还可以把仓库里的 Skill 装进去，让 Codex 一步步帮你检查环境、写配置、烧录和排查问题。
 ```
@@ -57,7 +57,7 @@
 如果你完全不懂代码，建议先照着教程跑 Mac 预览图，再插硬件烧录。不要一上来就纠结飞书和公网隧道，先让屏幕亮起来最重要。
 
 GitHub：
-<填你的 GitHub 仓库链接>
+https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard
 ```
 
 ## 评论区常用回复
