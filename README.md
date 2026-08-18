@@ -9,10 +9,11 @@
 
 ## 推荐方式：让 Agent 帮你安装
 
-如果你会使用 Codex、WorkBuddy，或其他能读取 GitHub 仓库的 AI Agent，建议先让 Agent 接管安装和排查。这个项目已经内置安装联调 Skill：
+如果你会使用 Codex、WorkBuddy，或其他能读取 GitHub 仓库的 AI Agent，建议先让 Agent 接管安装和排查。这个项目已经内置两个 Skill：
 
 ```text
-skills/rlcd-desk-companion
+skills/rlcd-desk-companion   # 从 0 到 1 安装联调
+skills/rlcd-flash            # 专门处理编译、烧录、串口和 frame.bin 验证
 ```
 
 ### 方式 A：导入整个仓库
@@ -29,17 +30,19 @@ https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard
 请帮我复刻这个 ESP32-S3-RLCD-4.2 桌面小伙伴。
 
 先阅读 README.md、docs/getting-started.md 和 skills/rlcd-desk-companion/SKILL.md。
+到编译、烧录、串口诊断时再阅读 skills/rlcd-flash/SKILL.md。
 按 Skill 的流程一步步执行：环境检查、启动 Mac 预览、写入 Wi-Fi 配置、编译固件、烧录开发板、验证屏幕是否请求 frame.bin。
 
 不要让我把 Wi-Fi 密码、飞书密钥或公网 token 发到聊天里。需要输入敏感信息时，请运行项目脚本，让我在本机终端输入。
 ```
 
-### 方式 B：只导入安装 Skill
+### 方式 B：只导入 Skill
 
-如果你的 Agent 支持导入 Skill / 工作流 / 知识库，把这个目录作为安装助手导入：
+如果你的 Agent 支持导入 Skill / 工作流 / 知识库，把这两个目录作为安装助手导入：
 
 ```text
 skills/rlcd-desk-companion
+skills/rlcd-flash
 ```
 
 Codex 本地可以这样安装：
@@ -49,6 +52,7 @@ git clone https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard.git
 cd waveshare-esp32-s3-rlcd-4.2-ai-dashboard
 mkdir -p ~/.codex/skills
 cp -R skills/rlcd-desk-companion ~/.codex/skills/
+cp -R skills/rlcd-flash ~/.codex/skills/
 ```
 
 然后重启 Codex，让它重新加载 Skill。
@@ -90,6 +94,12 @@ http://127.0.0.1:8787/preview.png
 ```
 
 如果能看到 400 x 300 的黑白预览图，再继续写 Wi-Fi 配置、编译和烧录。
+
+已经接好开发板后，也可以让 Agent 使用烧录 Skill：
+
+```bash
+skills/rlcd-flash/scripts/rlcd_flash.sh full
+```
 
 ## 核心原理
 
@@ -133,6 +143,11 @@ docs/
 
 skills/rlcd-desk-companion/
 └── SKILL.md                # 给 Codex / Agent 使用的安装联调 Skill
+
+skills/rlcd-flash/
+├── SKILL.md                # 给 Codex / Agent 使用的烧录联调 Skill
+├── scripts/rlcd_flash.sh   # 编译、烧录、启动服务、验证闭环的一键脚本
+└── references/             # 烧录和联网故障处理
 ```
 
 ## 当前边界

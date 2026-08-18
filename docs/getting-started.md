@@ -172,6 +172,18 @@ PORT=/dev/cu.usbmodemXXXX work/rlcd_companion/scripts/flash_firmware.sh
 
 看到 `Hash of data verified`，说明固件写入成功。
 
+如果你用 Agent 辅助，可以让它使用项目内置烧录 Skill：
+
+```text
+使用 skills/rlcd-flash/SKILL.md，帮我检查串口、写配置、编译烧录并验证 frame.bin。
+```
+
+也可以在项目根目录直接运行：
+
+```bash
+skills/rlcd-flash/scripts/rlcd_flash.sh full
+```
+
 ## 第 8 步：验证屏幕是否连上
 
 Mac 端验证：

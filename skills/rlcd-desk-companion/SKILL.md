@@ -14,6 +14,7 @@ Use this skill to guide a beginner through installing the RLCD desk companion. T
 - Answer in Chinese when helping Chinese users.
 - Do not ask the user to paste Wi-Fi passwords, Feishu secrets, or public tunnel tokens into chat.
 - Prefer running the project scripts over rewriting commands from memory.
+- For compile, flash, serial monitor, and `/frame.bin` verification, read `skills/rlcd-flash/SKILL.md` and use its script when available.
 - Do not claim flashing is complete until there is evidence: Arduino upload succeeded, `/frame.bin` is `200 15000`, and the server log shows the device requesting `/frame.bin`.
 - If RLCD status reporting fails, continue the real installation task and mention the status-sync failure only as side information.
 
