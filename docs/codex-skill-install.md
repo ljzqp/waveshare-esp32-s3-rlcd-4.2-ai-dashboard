@@ -1,6 +1,6 @@
-# 用 Codex Skill 辅助安装
+# 用 Codex / Agent 辅助安装
 
-如果你会使用 Codex，可以让 Codex 按 Skill 帮你一步步安装和联调。
+如果你会使用 Codex、WorkBuddy，或其他能读取 GitHub 仓库的 AI Agent，可以让 Agent 按项目内置 Skill 一步步安装和联调。
 
 ## 这个 Skill 做什么
 
@@ -14,7 +14,25 @@
 6. 验证 `/preview.png`、`/frame.bin` 和设备请求日志。
 7. 遇到常见问题时按 Q&A 排查。
 
-## 安装方式
+## 导入方式
+
+### 导入整个仓库
+
+如果你的 Agent 支持导入 GitHub 仓库，直接导入：
+
+```text
+https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard
+```
+
+然后让 Agent 阅读：
+
+```text
+README.md
+docs/getting-started.md
+skills/rlcd-desk-companion/SKILL.md
+```
+
+### 只导入 Skill
 
 把仓库里的 Skill 复制到 Codex skills 目录：
 
@@ -25,9 +43,15 @@ cp -R skills/rlcd-desk-companion ~/.codex/skills/
 
 然后重启 Codex，让它重新加载 skills。
 
+WorkBuddy 或其他 Agent 如果支持导入 Skill / 工作流 / 知识库，可以导入这个目录：
+
+```text
+skills/rlcd-desk-companion
+```
+
 ## 推荐提示词
 
-在 Codex 里输入：
+在 Codex / WorkBuddy / 其他 Agent 里输入：
 
 ```text
 使用 rlcd-desk-companion skill，帮我从 0 到 1 安装 RLCD 桌面小伙伴。先做环境检查，再启动 Mac 服务，然后指导我写 Wi-Fi 配置、烧录固件并验证屏幕是否刷新。

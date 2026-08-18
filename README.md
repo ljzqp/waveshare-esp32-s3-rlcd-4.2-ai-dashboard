@@ -1,10 +1,59 @@
-# RLCD 桌面小伙伴
+# Waveshare ESP32-S3-RLCD-4.2 AI Dashboard
 
-把微雪 ESP32-S3-RLCD-4.2 做成一个桌面信息小屏：显示今日节奏、飞书日程、会议提醒、天气、室内温湿度、设备电量、音乐状态，以及 Codex / AI Coding 的工作状态。
+也叫 **RLCD 桌面小伙伴**。这是一个基于微雪 ESP32-S3-RLCD-4.2 的桌面信息屏项目，用一块 4.2 寸全反射 RLCD 显示日程、天气、室内温湿度、音乐状态，以及 Codex / AI Coding 任务提醒。
 
-这不是一个普通电子钟。它的设计目标是：平时安静放在桌面上，重要事情发生时能提醒你。
+这个仓库面向两类朋友：
 
-## 效果
+- 想低成本复刻一个桌面小屏。
+- 想了解“Mac 取数渲染 + ESP32 拉图显示”这种实现方式。
+
+## 推荐方式：让 Agent 帮你安装
+
+如果你会使用 Codex、WorkBuddy，或其他能读取 GitHub 仓库的 AI Agent，建议先让 Agent 接管安装和排查。这个项目已经内置安装联调 Skill：
+
+```text
+skills/rlcd-desk-companion
+```
+
+### 方式 A：导入整个仓库
+
+把这个仓库导入 Codex / WorkBuddy / 其他 Agent：
+
+```text
+https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard
+```
+
+然后把这段话发给 Agent：
+
+```text
+请帮我复刻这个 ESP32-S3-RLCD-4.2 桌面小伙伴。
+
+先阅读 README.md、docs/getting-started.md 和 skills/rlcd-desk-companion/SKILL.md。
+按 Skill 的流程一步步执行：环境检查、启动 Mac 预览、写入 Wi-Fi 配置、编译固件、烧录开发板、验证屏幕是否请求 frame.bin。
+
+不要让我把 Wi-Fi 密码、飞书密钥或公网 token 发到聊天里。需要输入敏感信息时，请运行项目脚本，让我在本机终端输入。
+```
+
+### 方式 B：只导入安装 Skill
+
+如果你的 Agent 支持导入 Skill / 工作流 / 知识库，把这个目录作为安装助手导入：
+
+```text
+skills/rlcd-desk-companion
+```
+
+Codex 本地可以这样安装：
+
+```bash
+git clone https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard.git
+cd waveshare-esp32-s3-rlcd-4.2-ai-dashboard
+mkdir -p ~/.codex/skills
+cp -R skills/rlcd-desk-companion ~/.codex/skills/
+```
+
+然后重启 Codex，让它重新加载 Skill。
+
+## 你会做出什么
 
 当前实现包含这些能力：
 
@@ -16,19 +65,31 @@
 - 音乐状态：AI 空闲时显示当前播放音乐。
 - 本地动画与提示音：小伙伴动画在 ESP32 本地刷新，会议和 AI 完成时播放短提示音。
 
-## 先看哪篇
+## 手动复刻
 
-如果你是从小红书来的，按这个顺序看：
+不使用 Agent 也可以手动安装。按这个顺序看：
 
 1. [购买清单](docs/buying-list.md)
 2. [从 0 到 1 复刻教程](docs/getting-started.md)
 3. [常见问题 Q&A](docs/qa.md)
-4. [用 Codex Skill 辅助安装](docs/codex-skill-install.md)
-5. [小红书后续发布素材](docs/xiaohongshu-follow-up.md)
+4. [用 Codex / Agent 辅助安装](docs/codex-skill-install.md)
 
-如果你准备把本项目发布到 GitHub，先看：
+最小启动流程：
 
-- [开源发布清单](docs/open-source-release.md)
+```bash
+git clone https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard.git
+cd waveshare-esp32-s3-rlcd-4.2-ai-dashboard
+work/rlcd_companion/scripts/doctor.sh
+RLCD_FEISHU_ENABLED=0 work/rlcd_companion/scripts/run_server.sh
+```
+
+浏览器打开：
+
+```text
+http://127.0.0.1:8787/preview.png
+```
+
+如果能看到 400 x 300 的黑白预览图，再继续写 Wi-Fi 配置、编译和烧录。
 
 ## 核心原理
 
@@ -44,60 +105,16 @@
           桌面屏
 ```
 
-这样做的好处是硬件端保持简单。你要改布局、改数据源、改提醒规则，大多数时候只需要改 Mac 端服务，不需要频繁折腾底层屏幕驱动。
+这样做的好处是硬件端保持简单。中文字体、飞书授权、天气接口、音乐状态、AI Coding 状态都在 Mac 端处理；ESP32 只需要联网拉取 1-bit 位图并显示。
 
-## 快速启动
-
-先克隆项目并进入目录：
-
-```bash
-git clone https://github.com/ljzqp/waveshare-esp32-s3-rlcd-4.2-ai-dashboard.git
-cd waveshare-esp32-s3-rlcd-4.2-ai-dashboard
-```
-
-运行环境检查：
-
-```bash
-work/rlcd_companion/scripts/doctor.sh
-```
-
-启动 Mac 服务：
-
-```bash
-work/rlcd_companion/scripts/run_server.sh
-```
-
-浏览器打开预览：
+关键接口：
 
 ```text
-http://127.0.0.1:8787/preview.png
-```
-
-写入固件配置：
-
-```bash
-WIFI_SSID='你的 2.4G Wi-Fi 名称' \
-WIFI_PASSWORD='你的 Wi-Fi 密码' \
-work/rlcd_companion/scripts/write_firmware_config.sh
-```
-
-编译和烧录：
-
-```bash
-work/rlcd_companion/scripts/compile_firmware.sh
-work/rlcd_companion/scripts/flash_firmware.sh
-```
-
-如果串口不是默认值，先查看：
-
-```bash
-arduino-cli board list
-```
-
-再指定串口烧录：
-
-```bash
-PORT=/dev/cu.usbmodemXXXX work/rlcd_companion/scripts/flash_firmware.sh
+GET  /preview.png   浏览器预览图
+GET  /frame.bin     ESP32 拉取的 400x300 黑白位图，固定 15000 字节
+POST /codex/status  Codex / Agent 任务状态上报
+POST /ack           开发板按键确认提醒
+GET  /state         当前聚合状态
 ```
 
 ## 项目结构
@@ -112,12 +129,10 @@ docs/
 ├── buying-list.md          # 购买清单
 ├── getting-started.md      # 小白复刻教程
 ├── qa.md                   # 常见问题
-├── open-source-release.md  # 开源前检查清单
-├── xiaohongshu-follow-up.md # 小红书后续发布和评论区素材
-└── codex-skill-install.md  # Skill 安装方式
+└── codex-skill-install.md  # Codex / Agent 辅助安装方式
 
 skills/rlcd-desk-companion/
-└── SKILL.md                # 给 Codex 使用的安装联调 Skill
+└── SKILL.md                # 给 Codex / Agent 使用的安装联调 Skill
 ```
 
 ## 当前边界
@@ -129,27 +144,11 @@ skills/rlcd-desk-companion/
 
 ## 安全提醒
 
-不要把这些文件提交到公开仓库：
+不要把这些文件提交到公开仓库、Issue、评论区或聊天记录：
 
 - `work/rlcd_companion/firmware/rlcd_client/config.h`
 - `work/rlcd_companion/server/config.yaml`
 - 任何 `.log`、`.err.log`
 - 任何包含 Wi-Fi 密码、飞书凭据、公网 token 的文件
 
-仓库已经提供 `.gitignore`，但开源前仍然要按 [开源发布清单](docs/open-source-release.md) 手动检查一次。
-
-## 生成 GitHub 发布目录
-
-当前开发目录里可能有本地日志、真实 Wi-Fi 配置和运行缓存。发布前先生成干净目录：
-
-```bash
-scripts/create_release_package.sh
-```
-
-默认输出：
-
-```text
-../rlcd-desk-companion-github
-```
-
-然后在这个目录里初始化 git 并推送 GitHub。
+仓库已经提供 `.gitignore`，但你 fork 或改造时仍然要自己检查一次。

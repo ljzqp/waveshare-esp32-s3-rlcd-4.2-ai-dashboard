@@ -72,4 +72,3 @@ Read only the doc needed for the current step:
 - Beginner flow: `docs/getting-started.md`
 - Buying list: `docs/buying-list.md`
 - Common troubleshooting: `docs/qa.md`
-- GitHub publishing cleanup: `docs/open-source-release.md`
