@@ -24,6 +24,7 @@
 2. [从 0 到 1 复刻教程](docs/getting-started.md)
 3. [常见问题 Q&A](docs/qa.md)
 4. [用 Codex Skill 辅助安装](docs/codex-skill-install.md)
+5. [小红书后续发布素材](docs/xiaohongshu-follow-up.md)
 
 如果你准备把本项目发布到 GitHub，先看：
 
@@ -112,6 +113,7 @@ docs/
 ├── getting-started.md      # 小白复刻教程
 ├── qa.md                   # 常见问题
 ├── open-source-release.md  # 开源前检查清单
+├── xiaohongshu-follow-up.md # 小红书后续发布和评论区素材
 └── codex-skill-install.md  # Skill 安装方式
 
 skills/rlcd-desk-companion/
